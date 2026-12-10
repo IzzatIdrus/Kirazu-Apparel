@@ -7,8 +7,8 @@ streetwear label by **Daniesh Suffian** (“A bond that cannot be cut.”). The 
 customer-facing storefront with a password-protected store-manager area: a sales dashboard,
 an order list and an inventory screen.
 
-- **Live site (GitHub Pages):** `https://<your-username>.github.io/<repo-name>/`
-- **Repository:** `https://github.com/<your-username>/<repo-name>`
+- **Live site (GitHub Pages):** `https://<IzzatIdrus>.github.io/<Kirazu-Apparel>/`
+- **Repository:** `https://github.com/<IzzatIdrus>/<Kirazu-Apparel>`
 
 > Replace the two links above with your own before submitting.
 

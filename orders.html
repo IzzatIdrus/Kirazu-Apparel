@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Order List — Kirazu Apparel Store Manager</title>
+  <meta name="description" content="Browse, search and filter every Kirazu Apparel order. Open an order to see its pieces, delivery address and update its fulfilment status.">
+  <meta name="author" content="Kirazu Apparel by Daniesh Suffian">
+  <meta name="theme-color" content="#14110D">
+  <meta name="robots" content="noindex">
+
+  <link rel="icon" href="assets/Kirazu Logo.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Shippori+Mincho:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header id="site-nav"></header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <p class="breadcrumb-line"><a href="dashboard.html">Dashboard</a> / Orders</p>
+        <h1>Order list</h1>
+        <p>Every order across Instagram, TikTok Shop and the website. Search by order number or customer, filter by fulfilment status, and open a row to update it.</p>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+
+        <!-- Summary -->
+        <div class="kpi-grid mb-4">
+          <div class="kpi-card">
+            <p class="kpi-label">Total orders <span>MYR store</span></p>
+            <div class="kpi-value" id="ord-total">—</div>
+            <p class="kpi-note" id="ord-total-note">&nbsp;</p>
+          </div>
+          <div class="kpi-card">
+            <p class="kpi-label">Processing <span>To pack</span></p>
+            <div class="kpi-value" id="ord-processing">—</div>
+            <p class="kpi-note">Awaiting fulfilment</p>
+          </div>
+          <div class="kpi-card">
+            <p class="kpi-label">Delivered <span>Completed</span></p>
+            <div class="kpi-value" id="ord-delivered">—</div>
+            <p class="kpi-note" id="ord-delivered-note">&nbsp;</p>
+          </div>
+          <div class="kpi-card">
+            <p class="kpi-label">Order value <span>Paid</span></p>
+            <div class="kpi-value" id="ord-revenue">—</div>
+            <p class="kpi-note">Excludes cancelled orders</p>
+          </div>
+        </div>
+
+        <!-- Toolbar -->
+        <div class="shop-toolbar">
+          <div class="shop-tools">
+            <label class="visually-hidden" for="order-search">Search orders</label>
+            <input class="field search-field" id="order-search" type="search" placeholder="Order ID or customer…">
+
+            <label class="visually-hidden" for="order-status">Filter by status</label>
+            <select class="field" id="order-status">
+              <option value="All">Status: All</option>
+              <option value="Processing">Processing</option>
+              <option value="Shipped">Shipped</option>
+              <option value="Delivered">Delivered</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+
+            <label class="visually-hidden" for="order-sort">Sort orders</label>
+            <select class="field" id="order-sort">
+              <option value="newest">Sort: Newest first</option>
+              <option value="oldest">Sort: Oldest first</option>
+              <option value="value">Sort: Highest value</option>
+            </select>
+          </div>
+          <p class="result-count mb-0" id="order-count" aria-live="polite"></p>
+        </div>
+
+        <!-- Table -->
+        <div class="table-shell mt-3">
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Order</th>
+                  <th>Customer</th>
+                  <th>Date</th>
+                  <th class="num">Items</th>
+                  <th>Channel</th>
+                  <th class="num">Total</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="order-rows"></tbody>
+            </table>
+          </div>
+          <div class="table-foot">
+            <span id="order-foot"></span>
+            <span>Click any order to open its detail</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Order detail modal -->
+  <div class="modal fade" id="order-modal" tabindex="-1" aria-labelledby="order-modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content" style="border-radius:0;border:1px solid var(--line);background:var(--card)">
+        <div class="modal-header border-0 pb-0">
+          <div>
+            <p class="eyebrow mb-1">Order detail</p>
+            <h2 class="panel-title" id="order-modal-title" style="font-size:1.6rem;font-family:var(--display);letter-spacing:.04em;">—</h2>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="order-modal-body"></div>
+        <div class="modal-footer border-0 d-flex justify-content-between flex-wrap gap-2">
+          <div class="d-flex align-items-center gap-2">
+            <label class="form-label mb-0" for="modal-status">Status</label>
+            <select class="field" id="modal-status">
+              <option>Processing</option>
+              <option>Shipped</option>
+              <option>Delivered</option>
+              <option>Cancelled</option>
+            </select>
+          </div>
+          <button type="button" class="btn-ink btn-sm" id="modal-save">Update order</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer id="site-footer"></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data-final.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/orders.js"></script>
+</body>
+</html>

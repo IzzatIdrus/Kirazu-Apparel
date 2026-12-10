@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Dashboard — Kirazu Apparel Store Manager</title>
+  <meta name="description" content="Sales dashboard for Kirazu Apparel: revenue, order volume, low stock alerts and category performance for Drop 01.">
+  <meta name="author" content="Kirazu Apparel by Daniesh Suffian">
+  <meta name="theme-color" content="#14110D">
+  <meta name="robots" content="noindex">
+
+  <link rel="icon" href="assets/Kirazu Logo.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Shippori+Mincho:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header id="site-nav"></header>
+
+  <main>
+    <section class="dash-head">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+          <div>
+            <p class="eyebrow">Store overview</p>
+            <h1 id="dash-greeting">Good afternoon.</h1>
+            <p class="dash-sub" id="dash-sub">Here is how Drop 01 is performing.</p>
+          </div>
+          <div class="d-flex gap-2">
+            <a class="btn-outline-ink btn-sm" href="shop.html">View storefront</a>
+            <a class="btn-ink btn-sm" href="orders.html">Manage orders</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+
+        <!-- Summary cards -->
+        <div class="kpi-grid mb-4">
+          <div class="kpi-card">
+            <p class="kpi-label">Revenue <span>MYR</span></p>
+            <div class="kpi-value" id="kpi-revenue">—</div>
+            <p class="kpi-note" id="kpi-revenue-note">Excluding cancelled orders</p>
+          </div>
+          <div class="kpi-card">
+            <p class="kpi-label">Orders <span>All time</span></p>
+            <div class="kpi-value" id="kpi-orders">—</div>
+            <p class="kpi-note" id="kpi-orders-note">&nbsp;</p>
+          </div>
+          <div class="kpi-card">
+            <p class="kpi-label">Avg. order value <span>MYR</span></p>
+            <div class="kpi-value" id="kpi-aov">—</div>
+            <p class="kpi-note" id="kpi-aov-note">&nbsp;</p>
+          </div>
+          <div class="kpi-card">
+            <p class="kpi-label">Units in stock <span>Total</span></p>
+            <div class="kpi-value" id="kpi-stock">—</div>
+            <p class="kpi-note" id="kpi-stock-note">&nbsp;</p>
+          </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="row g-3 mb-3">
+          <div class="col-xl-8">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Revenue by month</h2>
+                  <p class="panel-sub">Paid orders only · hover a bar for the exact figure</p>
+                </div>
+                <span class="small-caps">Last 6 months</span>
+              </div>
+              <div class="chart-wrap">
+                <canvas id="revenue-chart" aria-label="Bar chart of monthly revenue" role="img"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xl-4">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Revenue by category</h2>
+                  <p class="panel-sub">Share of paid revenue</p>
+                </div>
+              </div>
+              <div class="chart-wrap-sm">
+                <canvas id="category-chart" aria-label="Doughnut chart of revenue by category" role="img"></canvas>
+              </div>
+              <ul class="legend-list" id="category-legend"></ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tables -->
+        <div class="row g-3">
+          <div class="col-xl-7">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Recent orders</h2>
+                  <p class="panel-sub">Newest first · newest five</p>
+                </div>
+                <a class="btn-link-ink" href="orders.html">All orders</a>
+              </div>
+
+              <div class="table-shell">
+                <div class="table-scroll">
+                  <table class="data-table">
+                    <thead>
+                      <tr><th>Order</th><th>Customer</th><th>Date</th><th class="num">Total</th><th>Status</th></tr>
+                    </thead>
+                    <tbody id="recent-orders"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xl-5">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Needs attention</h2>
+                  <p class="panel-sub">Pieces at or below 10 units</p>
+                </div>
+                <a class="btn-link-ink" href="inventory.html">Inventory</a>
+              </div>
+              <div id="low-stock-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <p class="field-hint mt-4 mb-0">
+          Figures are calculated live from the order list stored in this browser, so any order you
+          place on the storefront appears here immediately.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/chart.umd.min.js"></script>
+  <script src="js/data-final.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
